@@ -1,0 +1,129 @@
+** code -r ./filename - To have the same project
+
+** Fragments <>
+
+* code with Harry, 105 and 106. Notes.
+
+**props 
+Initializing
+const Card = (props) => {
+  return (
+    <div className="card">
+      <h1>{props.title}</h1>
+      <p>Description - Defining the purpose</p>
+    </div>
+  );
+};
+Calling
+<Card title="Aryan Sinha" />
+
+**Another example 
+<Navbar color={"red"} />
+<Navbar color={"pink"} />
+Initializing
+import React from "react";
+
+const Navbar = (props) => {
+  return <div>I am a {props.color} of color</div>;
+};
+
+export default Navbar;
+
+
+*** Once we make the react app using vite, we can do npm i to install the necessary packages.
+**npm run dev is the command
+
+** React Hooks
+Some components of react, that helps us to access some functional component in React.
+In react we make state. 
+
+** Hooks = some functions.
+
+** const [count, setCount] = useState(0);
+
+** Use state helps to reach that state. Along with this there are so many hooks. hooks in react. Build in hooks. Documentation.
+** Use effect - Side effect. Data Fetch. Local storage data retrieval.
+
+* third parameter in useEffect, when there is no change.
+useEffect(()=>{
+    alert("Welcome")
+}, [count])
+
+** Strict mode, development and then in real runs your code, two times. When it is switched off then it happens happens only for 1.
+
+ useEffect(() => {
+    alert("Hey welcome to my page");
+  }, []); ek baar run ho jab component mount ho tab
+
+  useEffect(() => {
+    alert("Count was changed");
+  }, [count]); //jab count change ho tabb
+
+  ** 14:00 Use Effect
+   // Case 1: Run on every render 
+  useEffect(() => {
+    alert("Hey I will run on every render")
+  })
+
+  // Case 2: Run only on first render 
+  useEffect(() => {
+    alert("Hey welcome to my page. This is the first render")
+  }, [])
+
+  // Case 3: Run only when certain values change
+  useEffect(() => {
+    alert("Hey I am running because color was changed")
+  }, [color])
+
+  ** Function: The code block where your side effect happens.
+Dependency Array: Controls when your effect runs. Leave it out for running after every render, use an empty array [] for running once, or specify variables to run when those variables change.
+Cleanup Function: An optional return function for cleaning up your side effects, preventing memory leaks, and keeping your app running smoothly.
+
+Jab voah component wahan se hatt jaata hai, then only return waala chalta hai.
+
+*** UseRef, useref.current, useRef documentation. 
+Persists value, when the page is re-rendered.
+
+**Removing strict mode, makes the code run on production, feels like.
+const a = useRef(0);
+
+  useEffect(() => {
+    a.current = a.current + 1;
+    console.log(`rendering........ ${a.current}`);
+  });
+
+*** Conditional rendering
+ const [showbtn, setshowbtn] = useState(false);
+
+ 1. {showBtn ? <button> True </button> : ""} 
+ 2. {showBtn && <button> True </button>}
+
+ ******Create a component within the same, page.
+  const Todo = () => {
+    return (
+      <>
+        <div className="toDo">I am a ToDo</div>
+      </>
+    );
+  };
+  and then within the return of the function app, <toDo/>
+
+
+**** {tdos.map(todo =>{
+return <div key={todo.title} >
+})}
+They need a value, which is unique.
+
+
+ //declared as empty object
+  const [form, setform] = useState({});
+  
+  With value 
+  const [form, setform] = useState({ email: "", phone: "" });
+
+  <input
+        type="text"
+        name="email"
+        value={form.email ? form.email : ""}
+        onChange={handleChange}
+      />

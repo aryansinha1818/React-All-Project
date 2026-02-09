@@ -1,0 +1,129 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+
+body {
+  height: 100%;
+  width: 100%;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.page1 {
+  min-height: 17vh;
+  width: 100%;
+  background-color: bisque;
+  padding: 0px 2px;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 40px;
+  width: 100%;
+  font-size: 2vw;
+}
+.navbar p {
+  color: #1b1f3b;
+}
+.image {
+  height: 90vh;
+  width: 100%;
+}
+.front-display {
+  min-height: 100px;
+  background-color: #efeae3;
+  width: 100%;
+  padding: 3px;
+  position: relative;
+}
+.movingText {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.movingText::-webkit-scrollbar {
+  display: none;
+}
+.cont {
+  white-space: nowrap;
+  display: inline-block;
+  animation: move 9s linear 0s infinite;
+  padding-right: 50px;
+}
+.movingText h1 {
+  font-size: 7vw;
+  display: inline-block;
+  margin-right: 30px;
+}
+@keyframes move {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.image {
+  height: 65vh;
+  width: 100vw;
+  background: #fff8e1;
+  position: absolute;
+}
+.image-content {
+  position: relative;
+  margin: 0 auto;
+  top: 20px;
+}
+
+.leftArrow {
+  position: absolute;
+  top: 50%;
+  left: 32px;
+  font-size: 45px;
+  color: white;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.rightArrow {
+  position: absolute;
+  top: 50%;
+  right: 32px;
+  font-size: 45px;
+  color: white;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.bottom {
+  width: 100vw;
+  background-color: rgb(111, 159, 111);
+  position: absolute;
+  top: 790px;
+}
+
+.bottomContainer {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 10px; /* Adds space between grid items */
+}
+
+.alumni,
+.academics,
+.books,
+.archives {
+  border: 1px solid black;
+  text-align: center;
+  background-color: white;
+  padding: 20px;
+}

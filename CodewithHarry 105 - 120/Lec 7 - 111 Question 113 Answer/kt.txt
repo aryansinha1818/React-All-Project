@@ -1,0 +1,186 @@
+** code -r ./filename - To have the same project
+
+** Fragments <>
+
+* code with Harry, 105 and 106. Notes.
+
+**props 
+Initializing
+const Card = (props) => {
+  return (
+    <div className="card">
+      <h1>{props.title}</h1>
+      <p>Description - Defining the purpose</p>
+    </div>
+  );
+};
+Calling
+<Card title="Aryan Sinha" />
+
+**Another example 
+<Navbar color={"red"} />
+<Navbar color={"pink"} />
+Initializing
+import React from "react";
+
+const Navbar = (props) => {
+  return <div>I am a {props.color} of color</div>;
+};
+
+export default Navbar;
+
+
+*** Once we make the react app using vite, we can do npm i to install the necessary packages.
+**npm run dev is the command
+
+** React Hooks
+Some components of react, that helps us to access some functional component in React.
+In react we make state. 
+
+** Hooks = some functions.
+
+** const [count, setCount] = useState(0);
+
+** Use state helps to reach that state. Along with this there are so many hooks. hooks in react. Build in hooks. Documentation.
+What is State?
+First, it's important to understand what we mean by "state". Imagine you have a light switch. The light can be either ON or OFF. The condition of the light (ON or OFF) is its state. In web apps, "state" might refer to whether a user is logged in, the contents of a shopping cart, or in a simpler case, the current count of clicks on a button.
+
+Using useState
+useState allows you to track and update these kinds of conditions (states) in your app. Here's how you use it:
+
+Step 1: Importing useState
+First, you need to import useState from React at the top of your file.
+
+import React, { useState } from 'react';
+Step 2: Declaring a State Variable
+To create a state variable, you call useState within your component function. You provide the initial state to this function and it returns two values: the current state, and a function that lets you update this state.
+
+Here’s the syntax:
+
+const [myState, setMyState] = useState(initialState);
+myState: The current value of the state.
+setMyState: The function you use to update myState.
+initialState: The initial value you want myState to have.
+
+** Use effect - Side effect. Data Fetch. Local storage data retrieval.
+
+
+
+* third parameter in useEffect, when there is change.
+useEffect(()=>{
+    alert("Welcome")
+}, [count])
+
+** Strict mode, development and then in real runs your code, two times. When it is switched off then it happens happens only for 1.
+
+ useEffect(() => {
+    alert("Hey welcome to my page");
+  }, []); ek baar run ho jab component mount ho tab
+
+  useEffect(() => {
+    alert("Count was changed");
+  }, [count]); //jab count change ho tabb
+
+  ** 14:00 Use Effect
+   // Case 1: Run on every render 
+  useEffect(() => {
+    alert("Hey I will run on every render")
+  })
+
+  // Case 2: Run only on first render 
+  useEffect(() => {
+    alert("Hey welcome to my page. This is the first render")
+  }, [])
+
+  // Case 3: Run only when certain values change
+  useEffect(() => {
+    alert("Hey I am running because color was changed")
+  }, [color])
+
+  ** Function: The code block where your side effect happens.
+Dependency Array: Controls when your effect runs. Leave it out for running after every render, use an empty array [] for running once, or specify variables to run when those variables change.
+Cleanup Function: An optional return function for cleaning up your side effects, preventing memory leaks, and keeping your app running smoothly.
+
+Jab voah component wahan se hatt jaata hai, then only return waala chalta hai.
+
+*** UseRef, useref.current, useRef documentation. 
+Persists value, when the page is re-rendered.
+
+**Removing strict mode, makes the code run on production, feels like.
+const a = useRef(0);
+
+  useEffect(() => {
+    a.current = a.current + 1;
+    console.log(`rendering........ ${a.current}`);
+  });
+
+*** Conditional rendering
+ const [showbtn, setshowbtn] = useState(false);
+
+ 1. {showBtn ? <button> True </button> : ""} 
+ 2. {showBtn && <button> True </button>}
+
+ ******Create a component within the same, page.
+  const Todo = () => {
+    return (
+      <>
+        <div className="toDo">I am a ToDo</div>
+      </>
+    );
+  };
+  and then within the return of the function app, <toDo/>
+
+
+**** {tdos.map(todo =>{
+return <div key={todo.title} >
+})}
+They need a value, which is unique.
+
+
+ //declared as empty object
+  const [form, setform] = useState({});
+  
+  With value 
+  const [form, setform] = useState({ email: "", phone: "" });
+
+  <input
+        type="text"
+        name="email"
+        value={form.email ? form.email : ""}
+        onChange={handleChange}
+      />
+
+*****JSON
+.json() Method: After the fetch Promise resolves, it returns a Response object. The .json() method is called on this object to read the response stream to completion and parse it as JSON. This method itself returns a Promise, which is why it's also awaited. Once the Promise from .json() resolves, the result is the actual data you can work with, which is assigned to the data variable.
+
+***** Use API and fetch Data
+function App() {
+  const [cards, setCards] = useState([]);
+
+  const fetchData = async () => {
+    let a = await fetch("https://jsonplaceholder.typicode.com/posts");
+    let data = await a.json();
+    setCards(data);
+    console.log(data);
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  return (
+    <>
+      <Navbar className="nav" />
+      <div className="container">
+        {cards.map((card) => {
+          return (
+            <div key={card.id} className="card">
+              <h1>{cards.title}</h1>
+              <p>{card.body}</p>
+              <span>UserId: {card.userId}</span>
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );

@@ -1,0 +1,32 @@
+.card {
+  border: 2px solid black;
+  max-width: 40px;
+  background: #c1be06a1;
+  overflow: auto;
+  word-wrap: break-word;
+}
+
+.container {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+.nav,
+ul {
+  display: flex;
+  gap: 9px;
+  background-color: gold;
+  margin: 9px;
+  left: 4px;
+  right: 2px;
+}
+
+li {
+  list-style: none;
+}

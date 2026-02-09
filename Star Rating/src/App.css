@@ -1,0 +1,12 @@
+.active {
+  color: #fff700;
+}
+.inactive {
+  color: #c2c2c2;
+}
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
